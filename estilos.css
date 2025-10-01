@@ -1,0 +1,247 @@
+/* --- ESTILOS CSS --- */
+:root {
+    --primary: #007bff;
+    --secondary: #6c757d;
+    --success: #28a745;
+    --danger: #dc3545;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light);
+    color: var(--dark);
+}
+
+header {
+    background-color: var(--dark);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1200px;
+    /* Aumentado para mejor visualización */
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Pestañas */
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-weight: bold;
+    color: var(--secondary);
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.tab-button.active {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+}
+
+.tab-content {
+    display: none;
+    padding-top: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+h2 {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+    margin-top: 0;
+    color: var(--dark);
+}
+
+/* Formularios y Campos */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Botones */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #bd2130;
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Lista de Contenido (Administrador) */
+.content-list {
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 10px;
+    background-color: var(--light);
+}
+
+.list-item {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* Estilos específicos para Opciones de Pregunta (Choice) */
+.opcion-group,
+.choice-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.choice-option:hover {
+    background-color: #f1f1f1;
+}
+
+.choice-option input[type="radio"] {
+    margin-right: 15px;
+    transform: scale(1.2);
+}
+
+.choice-option label {
+    flex-grow: 1;
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.choice-pregunta-enunciado {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--light);
+    border-radius: 4px;
+}
+
+/* Feedback del examen */
+.correcta {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.incorrecta {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.resultado {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.resultado.aprobado {
+    background-color: var(--success);
+    color: white;
+}
+
+.resultado.reprobado {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Títulos de las opciones de pregunta en Admin */
+.option-group input[type="radio"] {
+    margin-right: 10px;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Contenido y Examen - JS Puro</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Contenido y Exámenes (JS Puro)</h1>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="mostrarPestana('admin')">Vista Administrador</button>
+            <button class="tab-button" onclick="mostrarPestana('examen')">Vista de Examen (Choice)</button>
+        </div>
+
+        <div id="admin" class="tab-content active">
+            <h2>Panel de Administración</h2>
+            <div style="text-align: right; margin-bottom: 20px;">
+                <button class="btn btn-success" onclick="guardarJSON()">Descargar Contenido (JSON)</button>
+                <input type="file" id="cargarJSON" accept=".json" style="display: none;" onchange="cargarContenido(event)">
+                <button class="btn btn-secondary" onclick="document.getElementById('cargarJSON').click()">Cargar Contenido (JSON)</button>
+            </div>
+
+            <section id="materias-section">
+                <h2>1. Gestión de Materias</h2>
+                <div class="form-group">
+                    <label for="materia-nombre">Nombre de la Materia:</label>
+                    <input type="text" id="materia-nombre" placeholder="Ej: Matemáticas Avanzadas">
+                </div>
+                <button class="btn btn-primary" onclick="agregarMateria()">Agregar Materia</button>
+
+                <div id="materias-lista" class="content-list">
+                    </div>
+            </section>
+
+            <hr style="margin: 30px 0; border-color: var(--border-color);">
+
+            <section id="temas-section">
+                <h2>2. Gestión de Temas</h2>
+                <div class="form-group">
+                    <label for="materia-select-tema">Selecciona la Materia:</label>
+                    <select id="materia-select-tema" onchange="actualizarTemasEnAdmin()"></select>
+                </div>
+                <div class="form-group">
+                    <label for="tema-nombre">Nombre del Tema:</label>
+                    <input type="text" id="tema-nombre" placeholder="Ej: Integrales Definidas">
+                </div>
+                <button class="btn btn-primary" onclick="agregarTema()">Agregar Tema</button>
+
+                <div id="temas-lista" class="content-list">
+                    </div>
+            </section>
+
+            <hr style="margin: 30px 0; border-color: var(--border-color);">
+
+            <section id="preguntas-section">
+                <h2>3. Gestión de Preguntas</h2>
+                <div class="form-group">
+                    <label for="materia-select-pregunta">Selecciona la Materia:</label>
+                    <select id="materia-select-pregunta" onchange="actualizarTemasEnAdmin()"></select>
+                </div>
+                <div class="form-group">
+                    <label for="tema-select-pregunta">Selecciona el Tema:</label>
+                    <select id="tema-select-pregunta"></select>
+                </div>
+                <div class="form-group">
+                    <label for="pregunta-enunciado">Enunciado de la Pregunta:</label>
+                    <textarea id="pregunta-enunciado" rows="3" placeholder="Escribe la pregunta completa aquí."></textarea>
+                </div>
+                
+                <fieldset style="border: 1px solid var(--border-color); padding: 15px; border-radius: 4px;">
+                    <legend style="font-weight: bold;">Opciones y Respuesta Correcta (Selecciona el radio button para la opción correcta)</legend>
+                    
+                    <div id="opciones-container">
+                        </div>
+                </fieldset>
+
+                <button class="btn btn-primary" style="margin-top: 15px;" onclick="agregarPregunta()">Agregar Pregunta</button>
+
+                <div id="preguntas-lista" class="content-list">
+                    </div>
+            </section>
+        </div>
+        
+        <div id="examen" class="tab-content">
+            <h2>Simulador de Examen por Tema</h2>
+            
+            <div class="form-group">
+                <label for="materia-select-choice">Selecciona la Materia:</label>
+                <select id="materia-select-choice" onchange="actualizarTemasEnChoice()"></select>
+            </div>
+            <div class="form-group">
+                <label for="tema-select-choice">Selecciona el Tema:</label>
+                <select id="tema-select-choice"></select>
+            </div>
+            
+            <button class="btn btn-primary" onclick="iniciarExamen()">Iniciar Examen</button>
+            <div id="examen-container" style="margin-top: 20px;">
+                </div>
+            
+            <div id="boton-evaluar-container" style="text-align: center; margin-top: 30px; display: none;">
+                <button class="btn btn-success" onclick="evaluarExamen()">Finalizar y Evaluar Examen</button>
+            </div>
+            
+            <div id="resultado-examen" class="resultado" style="display: none;">
+                </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
